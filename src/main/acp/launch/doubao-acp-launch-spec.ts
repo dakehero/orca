@@ -11,7 +11,11 @@ export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
   dialect: GENERIC_ACP_DIALECT,
   loginCommand: ['doubao', 'login'],
   account: directoryAccountBinding('HOME', (homePath) => homePath),
-  installDirectories: ({ homePath }) => [join(homePath, '.local', 'bin')],
+  // Node prefixes such as `~/.local/bin/node` expose Doubao only under their versioned bin folder.
+  installDirectories: ({ homePath }) => [
+    join(homePath, '.local', 'bin'),
+    join(homePath, '.local', 'bin', 'node', 'bin')
+  ],
   minimumVersions: ['2.38.2'],
   // Don't create a throwaway cloud conversation just to populate the model picker.
   modelDiscovery: {

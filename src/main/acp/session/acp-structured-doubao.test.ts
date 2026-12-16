@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { agentChatPermissionModes } from '../../../shared/agent-launch/permissions/agent-chat-permission-support'
 import {
@@ -19,6 +20,10 @@ it('registers Doubao and TRAE as separate ACP chat providers without bypass flag
   expect(acpLaunchSpecFor('doubao')).toBe(DOUBAO_LAUNCH_SPEC)
   expect(acpLaunchSpecFor('trae')?.command).toBe('traecli')
   expect(DOUBAO_LAUNCH_SPEC.args({ fullAccess: true, pluginDirs: [] })).toEqual(['acp', 'serve'])
+  expect(DOUBAO_LAUNCH_SPEC.installDirectories({ env: {}, homePath: '/home/tester' })).toEqual([
+    join('/home/tester', '.local', 'bin'),
+    join('/home/tester', '.local', 'bin', 'node', 'bin')
+  ])
   expect(agentChatPermissionModes('doubao')?.modes).toEqual(['ask'])
 })
 
