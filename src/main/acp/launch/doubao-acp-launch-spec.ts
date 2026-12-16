@@ -1,0 +1,32 @@
+import { join } from 'node:path'
+import { GENERIC_ACP_DIALECT } from '../acp-dialects/acp-dialect'
+import { directoryAccountBinding } from './acp-account-binding'
+import type { AcpLaunchSpec } from './acp-launch-contract'
+
+export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
+  agent: 'doubao',
+  command: 'doubao',
+  args: () => ['acp', 'serve'],
+  env: {},
+  dialect: GENERIC_ACP_DIALECT,
+  loginCommand: ['doubao', 'login'],
+  account: directoryAccountBinding('HOME', (homePath) => homePath),
+  installDirectories: ({ homePath }) => [join(homePath, '.local', 'bin')],
+  minimumVersions: ['2.38.2'],
+  // Don't create a throwaway cloud conversation just to populate the model picker.
+  modelDiscovery: {
+    kind: 'unavailable',
+    reason: 'Models are reported by the running Doubao chat.'
+  },
+  permissionModeConfig: {
+    values: { ask: 'default' }
+  },
+  compaction: true,
+  transcriptImport: null,
+  sessionHistory: {
+    rowAgents: [],
+    rowSessionId: (link) => link.handle.nativeId,
+    parseResumeArgs: () => null
+  },
+  keepsEverySession: true
+}

@@ -7,6 +7,7 @@ import {
 
 /** How a chat host installs and signs in each agent. `installCommand` is a POSIX shell line; `windowsInstallScript` is the official PowerShell installer. */
 export const AGENT_SESSION_SETUP_COMMANDS = [
+  { agent: 'doubao', loginCommand: ['doubao', 'login'] },
   {
     agent: 'claude',
     loginCommand: ['claude', 'auth', 'login'],
