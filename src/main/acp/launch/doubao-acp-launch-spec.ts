@@ -6,6 +6,8 @@ import type { AcpLaunchSpec } from './acp-launch-contract'
 export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
   agent: 'doubao',
   command: 'doubao',
+  // The terminal Command setting commonly contains the full `doubao acp serve` line; ACP owns these args.
+  ignoreAgentCommandSetting: true,
   args: () => ['acp', 'serve'],
   env: {},
   dialect: GENERIC_ACP_DIALECT,
@@ -23,7 +25,11 @@ export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
     reason: 'Models are reported by the running Doubao chat.'
   },
   permissionModeConfig: {
-    values: { ask: 'default' }
+    values: {
+      ask: 'ask_always',
+      auto: 'ask_risky',
+      'full-access': 'always_allow'
+    }
   },
   compaction: true,
   transcriptImport: null,

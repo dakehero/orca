@@ -19,7 +19,11 @@ export function acpSelectOption(
     return null
   }
   const option = options.find(
-    (entry) => entry.category === category || (category === 'model' && entry.id === 'model')
+    (entry) =>
+      entry.category === category ||
+      (category === 'model' && entry.id === 'model') ||
+      // Doubao exposes its permission selector as `_permissions` without ACP's mode category.
+      (category === 'mode' && entry.id === '_permissions')
   )
   return option?.type === 'select' ? option : null
 }
